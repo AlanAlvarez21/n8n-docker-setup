@@ -12,7 +12,7 @@ services:
       N8N_PORT: 5678
       # If is production enviroment:
       # N8N_WEBHOOK_URL=https://n8n.midominio.com/
-      N8N_WEBHOOK_URL: http://localhost:5678/
+      N8N_WEBHOOK_URL: https://n8n-ghsv.onrender.com/
     ports:
       - "5678:5678"
     volumes:
@@ -20,7 +20,7 @@ services:
     networks:
       - n8n_network
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:5678/healthz || exit 1"]
+      test: ["CMD", "curl", "-f", "https://n8n-ghsv.onrender.com/healthz || exit 1"]
       interval: 10s
       timeout: 5s
       retries: 5
